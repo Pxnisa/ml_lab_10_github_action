@@ -61,10 +61,10 @@ jobs:
         id: preprocessing
         run: python mlops_pipeline/scripts/02_data_preprocessing.py
       - name: Run Model Training, Evaluation, and Registration
-        run: python mlops_pipeline/scripts/03_train_evaluate_register.py ${{ steps.preprocessing.outputs.run_id }} 10.0
+        run: python mlops_pipeline/scripts/03_train_evaluate_register.py 100
       - name: Transition Model to Staging
         if: success()
-        run: python mlops_pipeline/scripts/04_transition_model.py "wine-classifier-prod" "Staging"
+        run: python mlops_pipeline/scripts/04_transition_model.py "breast-cancer-classifier-prod" "Staging"
       - name: Upload MLflow artifacts for inspection
         if: success()
         uses: actions/upload-artifact@v4
