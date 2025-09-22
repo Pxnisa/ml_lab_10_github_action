@@ -1,7 +1,5 @@
-# ชื่อของ Workflow
 name: MLOps Pipeline CI/CT/CD
 
-# กำหนดเงื่อนไขการรัน: เมื่อมีการ push หรือ pull request ไปยัง branch 'main'
 on:
   push:
     branches: [ "main" ]
@@ -9,13 +7,11 @@ on:
     branches: [ "main" ]
 
 jobs:
-  # --- JOB ใหม่ที่เพิ่มเข้ามาสำหรับ CI ---
   ci-checks:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        # การดึงโค้ด (checkout) จาก Repository ของคุณลงมาไว้บนเครื่อง
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -23,21 +19,17 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt
-          # ติดตั้งเครื่องมือสำหรับ Linting และ Testing
+          pip install -r mlops_pipeline/requirements.txt
           pip install flake8 pytest pandas
       - name: Lint with flake8
-        # ตรวจสอบคุณภาพและความถูกต้องของโค้ด Python
         run: |
-          flake8 scripts --count --select=E9,F63,F7,F82 --show-source --statistics
-          flake8 scripts --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
+          flake8 mlops_pipeline/scripts --count --select=E9,F63,F7,F82 --show-source --statistics
+          flake8 mlops_pipeline/scripts --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
       - name: Test with pytest
-        # pytest
         run: |
           pytest || (if [ $? -eq 5 ]; then echo "Pytest finished: No tests found."; exit 0; else exit $?; fi)
 
   build-and-train:
-    # ทำให้ job นี้ต้องรันหลังจาก ci-checks สำเร็จเท่านั้น
     needs: ci-checks
     runs-on: ubuntu-latest
     env:
