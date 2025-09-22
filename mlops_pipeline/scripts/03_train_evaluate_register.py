@@ -1,80 +1,72 @@
 import sys
+import os
+import pandas as pd
+from sklearn.pipeline import Pipeline
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import accuracy_score
 import mlflow
 import mlflow.sklearn
-import pandas as pd
-from sklearn.ensemble import RandomForestClassifier
-from sklearn.metrics import accuracy_score, classification_report
-from sklearn.model_selection import train_test_split
+from mlflow.artifacts import download_artifacts
 
+def train_evaluate_register_breast_cancer(preprocessing_run_id, n_estimators=100):
+    """
+    Train a RandomForestClassifier on the Breast Cancer dataset from preprocessed artifacts,
+    log the model to MLflow, and register it if accuracy meets threshold.
+    """
+    ACCURACY_THRESHOLD = 0.95
+    MODEL_NAME = "breast-cancer-classifier-prod"
 
-# --------------------------
-# Argument parsing
-# --------------------------
-if len(sys.argv) < 3:
-    print("Usage: python 03_train_evaluate_register.py <run_id> <n_estimators>")
-    sys.exit(1)
+    mlflow.set_experiment("Breast Cancer - Model Training")
+    with mlflow.start_run(run_name=f"rf_bc_{n_estimators}") as run:
+        print(f"Starting training with run_id={preprocessing_run_id}, n_estimators={n_estimators}")
+        mlflow.set_tag("ml.step", "model_training_evaluation")
+        mlflow.log_param("preprocessing_run_id", preprocessing_run_id)
+        mlflow.log_param("n_estimators", n_estimators)
 
-run_id = sys.argv[1]  # MLflow run_id
-try:
-    n_estimators = int(float(sys.argv[2]))  # robust parsing
-except ValueError:
-    print(f"Invalid n_estimators value: {sys.argv[2]}")
-    sys.exit(1)
+        # 1. Download preprocessed data artifacts
+        try:
+            artifact_path = download_artifacts(run_id=preprocessing_run_id, artifact_path="processed_data")
+            train_df = pd.read_csv(os.path.join(artifact_path, "train.csv"))
+            test_df = pd.read_csv(os.path.join(artifact_path, "test.csv"))
+            print("Successfully loaded training and testing data from artifacts.")
+        except Exception as e:
+            print(f"Error loading artifacts: {e}")
+            sys.exit(1)
 
-print(f"Starting training with run_id={run_id}, n_estimators={n_estimators}")
+        X_train = train_df.drop("target", axis=1)
+        y_train = train_df["target"]
+        X_test = test_df.drop("target", axis=1)
+        y_test = test_df["target"]
 
+        # 2. Train model
+        pipeline = Pipeline([
+            ('model', RandomForestClassifier(n_estimators=n_estimators, random_state=42))
+        ])
+        pipeline.fit(X_train, y_train)
 
-# --------------------------
-# Load artifact from MLflow
-# --------------------------
-client = mlflow.tracking.MlflowClient()
-artifact_path = client.download_artifacts(
-    run_id, "processed_breast_cancer_data/processed_data.csv"
-)
-print(f"Loaded artifact from {artifact_path}")
+        # 3. Evaluate
+        y_pred = pipeline.predict(X_test)
+        acc = accuracy_score(y_test, y_pred)
+        print(f"Accuracy: {acc:.4f}")
+        mlflow.log_metric("accuracy", acc)
 
+        # 4. Log model
+        mlflow.sklearn.log_model(pipeline, "breast_cancer_classifier_pipeline")
 
-# --------------------------
-# Load data
-# --------------------------
-data = pd.read_csv(artifact_path)
-X = data.drop("target", axis=1)
-y = data["target"]
+        # 5. Register model if accuracy meets threshold
+        if acc >= ACCURACY_THRESHOLD:
+            print(f"Model accuracy ({acc:.4f}) meets threshold. Registering model...")
+            model_uri = f"runs:/{run.info.run_id}/breast_cancer_classifier_pipeline"
+            registered_model = mlflow.register_model(model_uri, MODEL_NAME)
+            print(f"Model registered as '{registered_model.name}' version {registered_model.version}")
+        else:
+            print(f"Model accuracy ({acc:.4f}) below threshold. Not registering.")
 
-X_train, X_test, y_train, y_test = train_test_split(
-    X, y, test_size=0.2, random_state=42
-)
+if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        print("Usage: python scripts/03_train_evaluate_register.py <preprocessing_run_id> [n_estimators]")
+        sys.exit(1)
 
-
-# --------------------------
-# Train model
-# --------------------------
-model = RandomForestClassifier(n_estimators=n_estimators, random_state=42)
-model.fit(X_train, y_train)
-
-
-# --------------------------
-# Evaluate model
-# --------------------------
-y_pred = model.predict(X_test)
-accuracy = accuracy_score(y_test, y_pred)
-
-print(f"Accuracy: {accuracy:.4f}")
-print("Classification report:")
-print(classification_report(y_test, y_pred))
-
-
-# --------------------------
-# Log and register with MLflow
-# --------------------------
-with mlflow.start_run(run_id=run_id, nested=True) as run:
-    mlflow.log_param("n_estimators", n_estimators)
-    mlflow.log_metric("accuracy", accuracy)
-    mlflow.sklearn.log_model(model, "model")
-
-    mlflow.register_model(
-        model_uri=f"runs:/{run.info.run_id}/model",
-        name="BreastCancerClassifier"
-    )
-
-print("Training, evaluation, and model registration completed successfully.")
+    preprocessing_run_id = sys.argv[1]
+    n_estimators = int(sys.argv[2]) if len(sys.argv) > 2 else 100
+    train_evaluate_register_breast_cancer(preprocessing_run_id, n_estimators)
