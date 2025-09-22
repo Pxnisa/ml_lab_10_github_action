@@ -68,5 +68,5 @@ if __name__ == "__main__":
         sys.exit(1)
 
     preprocessing_run_id = sys.argv[1]
-    n_estimators = int(sys.argv[2]) if len(sys.argv) > 2 else 100
+    n_estimators = int(float(sys.argv[2])) if len(sys.argv) > 2 else 100
     train_evaluate_register_breast_cancer(preprocessing_run_id, n_estimators)
