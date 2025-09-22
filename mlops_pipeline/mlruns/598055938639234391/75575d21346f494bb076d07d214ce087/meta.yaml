@@ -1,0 +1,14 @@
+artifact_uri: file:///C:/Users/computer/Downloads/Lab9/mlruns/598055938639234391/75575d21346f494bb076d07d214ce087/artifacts
+end_time: 1757911477552
+entry_point_name: ''
+experiment_id: '598055938639234391'
+lifecycle_stage: active
+run_id: 75575d21346f494bb076d07d214ce087
+run_name: flawless-robin-40
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1757911477525
+status: 4
+tags: []
+user_id: computer

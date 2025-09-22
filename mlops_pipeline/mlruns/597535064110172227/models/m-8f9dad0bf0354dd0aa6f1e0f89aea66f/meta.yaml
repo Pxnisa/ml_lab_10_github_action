@@ -1,0 +1,10 @@
+artifact_location: file:///C:/Users/computer/Downloads/Lab9/mlruns/597535064110172227/models/m-8f9dad0bf0354dd0aa6f1e0f89aea66f/artifacts
+creation_timestamp: 1757912016246
+experiment_id: '597535064110172227'
+last_updated_timestamp: 1757912019817
+model_id: m-8f9dad0bf0354dd0aa6f1e0f89aea66f
+model_type: null
+name: breast_cancer_model
+source_run_id: 8030b408d083441180041225b27adb18
+status: 2
+status_message: null

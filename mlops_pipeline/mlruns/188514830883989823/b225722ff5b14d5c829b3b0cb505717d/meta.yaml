@@ -1,0 +1,14 @@
+artifact_uri: file:///C:/Users/computer/Downloads/Lab9/mlruns/188514830883989823/b225722ff5b14d5c829b3b0cb505717d/artifacts
+end_time: 1757911376340
+entry_point_name: ''
+experiment_id: '188514830883989823'
+lifecycle_stage: active
+run_id: b225722ff5b14d5c829b3b0cb505717d
+run_name: glamorous-bug-817
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1757911376310
+status: 4
+tags: []
+user_id: computer

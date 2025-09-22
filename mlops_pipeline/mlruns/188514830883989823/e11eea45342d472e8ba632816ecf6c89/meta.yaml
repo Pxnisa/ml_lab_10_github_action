@@ -1,0 +1,14 @@
+artifact_uri: file:///C:/Users/computer/Downloads/Lab9/mlruns/188514830883989823/e11eea45342d472e8ba632816ecf6c89/artifacts
+end_time: 1757911416958
+entry_point_name: ''
+experiment_id: '188514830883989823'
+lifecycle_stage: active
+run_id: e11eea45342d472e8ba632816ecf6c89
+run_name: hilarious-eel-23
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1757911416892
+status: 3
+tags: []
+user_id: computer

@@ -1,0 +1,14 @@
+artifact_uri: file:///C:/Users/computer/Downloads/Lab9/mlruns/188514830883989823/b7f6fa420f5c48dc992e7d219216b73b/artifacts
+end_time: 1757911079272
+entry_point_name: ''
+experiment_id: '188514830883989823'
+lifecycle_stage: active
+run_id: b7f6fa420f5c48dc992e7d219216b73b
+run_name: rogue-eel-821
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1757911079252
+status: 4
+tags: []
+user_id: computer

@@ -1,0 +1,14 @@
+artifact_uri: file:///C:/Users/computer/Downloads/Lab9/mlruns/597535064110172227/49d5a3e7e0dc4f57aeadb2d66a008bd6/artifacts
+end_time: 1757911785097
+entry_point_name: ''
+experiment_id: '597535064110172227'
+lifecycle_stage: active
+run_id: 49d5a3e7e0dc4f57aeadb2d66a008bd6
+run_name: log_reg_C_10.0
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1757911781660
+status: 3
+tags: []
+user_id: computer

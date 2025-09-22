@@ -1,0 +1,14 @@
+artifact_uri: file:///C:/Users/computer/Downloads/Lab9/mlruns/460634328635215184/4269ec4f6e5c4887b1d165824a1d4fb8/artifacts
+end_time: 1757910978067
+entry_point_name: ''
+experiment_id: '460634328635215184'
+lifecycle_stage: active
+run_id: 4269ec4f6e5c4887b1d165824a1d4fb8
+run_name: stately-fowl-489
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1757910978044
+status: 3
+tags: []
+user_id: computer
