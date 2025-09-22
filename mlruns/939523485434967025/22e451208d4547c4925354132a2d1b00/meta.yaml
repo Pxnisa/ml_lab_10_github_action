@@ -1,0 +1,14 @@
+artifact_uri: file:///D:/663380257-6/mlruns/939523485434967025/22e451208d4547c4925354132a2d1b00/artifacts
+end_time: 1757909141163
+entry_point_name: ''
+experiment_id: '939523485434967025'
+lifecycle_stage: active
+run_id: 22e451208d4547c4925354132a2d1b00
+run_name: unleashed-wasp-403
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1757909141093
+status: 3
+tags: []
+user_id: computer

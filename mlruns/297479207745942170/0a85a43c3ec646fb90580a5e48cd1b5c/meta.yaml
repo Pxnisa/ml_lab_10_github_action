@@ -1,0 +1,15 @@
+artifact_uri: file:///D:/663380257-6/mlruns/297479207745942170/0a85a43c3ec646fb90580a5e48cd1b5c/artifacts
+end_time: 1757909596119
+entry_point_name: ''
+experiment_id: '297479207745942170'
+lifecycle_stage: active
+run_id: 0a85a43c3ec646fb90580a5e48cd1b5c
+run_name: enthused-frog-101
+run_uuid: 0a85a43c3ec646fb90580a5e48cd1b5c
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1757909596050
+status: 3
+tags: []
+user_id: computer

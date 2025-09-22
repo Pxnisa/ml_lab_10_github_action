@@ -1,0 +1,14 @@
+artifact_uri: file:///D:/663380257-6/mlruns/722289538838956689/2ff9c512402d4729924be2d45b0124ea/artifacts
+end_time: 1757909254465
+entry_point_name: ''
+experiment_id: '722289538838956689'
+lifecycle_stage: active
+run_id: 2ff9c512402d4729924be2d45b0124ea
+run_name: logistic_regression_C_10.0
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1757909250920
+status: 3
+tags: []
+user_id: computer

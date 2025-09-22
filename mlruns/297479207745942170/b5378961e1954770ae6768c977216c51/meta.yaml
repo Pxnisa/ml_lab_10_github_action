@@ -1,0 +1,14 @@
+artifact_uri: file:///D:/663380257-6/mlruns/297479207745942170/b5378961e1954770ae6768c977216c51/artifacts
+end_time: 1757909202845
+entry_point_name: ''
+experiment_id: '297479207745942170'
+lifecycle_stage: active
+run_id: b5378961e1954770ae6768c977216c51
+run_name: sneaky-seal-14
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1757909202781
+status: 3
+tags: []
+user_id: computer

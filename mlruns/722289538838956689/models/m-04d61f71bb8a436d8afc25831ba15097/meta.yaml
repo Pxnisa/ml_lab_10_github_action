@@ -1,0 +1,10 @@
+artifact_location: file:///D:/663380257-6/mlruns/722289538838956689/models/m-04d61f71bb8a436d8afc25831ba15097/artifacts
+creation_timestamp: 1757909251011
+experiment_id: '722289538838956689'
+last_updated_timestamp: 1757909254414
+model_id: m-04d61f71bb8a436d8afc25831ba15097
+model_type: null
+name: wine_classifier_pipeline
+source_run_id: 2ff9c512402d4729924be2d45b0124ea
+status: 2
+status_message: null

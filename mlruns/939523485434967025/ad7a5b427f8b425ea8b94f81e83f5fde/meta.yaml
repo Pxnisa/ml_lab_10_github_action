@@ -1,0 +1,15 @@
+artifact_uri: file:///D:/663380257-6/mlruns/939523485434967025/ad7a5b427f8b425ea8b94f81e83f5fde/artifacts
+end_time: 1757909573579
+entry_point_name: ''
+experiment_id: '939523485434967025'
+lifecycle_stage: active
+run_id: ad7a5b427f8b425ea8b94f81e83f5fde
+run_name: masked-donkey-665
+run_uuid: ad7a5b427f8b425ea8b94f81e83f5fde
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1757909573483
+status: 3
+tags: []
+user_id: computer
